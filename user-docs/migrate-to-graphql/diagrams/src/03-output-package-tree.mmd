@@ -1,0 +1,39 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: 'Helvetica, Arial, sans-serif'
+    fontSize: '13px'
+---
+flowchart LR
+    Root["{repo-name}-graphql-migration/"]
+
+    Root --> S01["01-discovery/"]
+    Root --> S02["02-analysis/"]
+    Root --> S03["03-schema/"]
+    Root --> S04["04-validation/"]
+    Root --> S05["05-implementation/"]
+    Root --> S06["06-tests/"]
+    Root --> S07["07-planning/"]
+    Root --> S08["08-security/"]
+    Root --> S09["09-quality-gate/"]
+    Root --> SP["standards_proposals/"]
+
+    S01 --> S01F["discovery-report.md<br/>discovery.json"]
+    S02 --> S02F["analysis-report.md<br/>analysis.json<br/>endpoint-inventory.md<br/>entity-candidates.json<br/>subgraph-decision.md"]
+    S03 --> S03F["<b>schema.graphql</b><br/>traceability-matrix.md<br/>entity-extensions.md<br/>deprecations.md<br/>anti-hallucination-report.md<br/>generation-summary.json"]
+    S04 --> S04F["validation-report.md<br/>auto-fixes.md<br/>composition-output.txt<br/>validation-result.json"]
+    S05 --> S05F["src/main/java/...<br/>src/main/resources/...<br/>src/test/java/...<br/><b>pom.xml</b><br/>application.yml<br/>.env.example<br/>README.md"]
+    S06 --> S06F["federation/<br/>performance/k6/<br/>performance/artillery/<br/>executable/{a..e}/<br/>ci/<br/>README.md"]
+    S07 --> S07F["migration-roadmap.md<br/>rest-to-graphql-mapping.md<br/>client-impact-analysis.md<br/>deprecation-plan.md<br/>fragment-patterns.md<br/>planning-summary.json"]
+    S08 --> S08F["pii-report.md<br/>ccpa-report.md<br/>pci-dss-report.md<br/>authorization-recommendations.md<br/>cost-complexity-report.md<br/>n-plus-one-report.md<br/>caching-strategy.md<br/>security-cost-summary.md<br/>security-cost-result.json"]
+    S09 --> S09F["quality-gate-report.md<br/>quality-gate-result.json<br/>delivery-summary.md<br/>standard-component-proposals.md"]
+    SP --> SPF["STANDARD-COMPONENT-PROPOSAL-*.md"]
+
+    classDef rootNode fill:#1565C0,stroke:#0D47A1,stroke-width:3px,color:#fff
+    classDef stageDir fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1
+    classDef fileList fill:#F5F5F5,stroke:#616161,stroke-width:1px,color:#212121
+
+    class Root rootNode
+    class S01,S02,S03,S04,S05,S06,S07,S08,S09,SP stageDir
+    class S01F,S02F,S03F,S04F,S05F,S06F,S07F,S08F,S09F,SPF fileList

@@ -1,0 +1,27 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: 'Helvetica, Arial, sans-serif'
+    fontSize: '14px'
+---
+flowchart TD
+    Start([Stage N agent returns output])
+    Start --> Summarize[Orchestrator prints stage-specific<br/>summary inline:<br/>• key counts<br/>• flagged items<br/>• cross-team blockers]
+    Summarize --> AskQ{{AskUserQuestion<br/>Approve / Reject — provide feedback}}
+
+    AskQ -->|Approve| Advance([Proceed to Stage N+1])
+    AskQ -->|Reject — feedback supplied| Respawn[Respawn SAME agent<br/>Original prompt PLUS:<br/><br/>ADDITIONAL CONTEXT FROM<br/>HUMAN REVIEWER:<br/><br/>'feedback']
+
+    Respawn --> AgentRerun[Agent re-runs<br/>incorporating feedback<br/>writes new outputs]
+    AgentRerun --> Summarize
+
+    classDef terminal fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    classDef step fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1
+    classDef decision fill:#FFCDD2,stroke:#C62828,stroke-width:2.5px,color:#B71C1C
+    classDef rerun fill:#FFE0B2,stroke:#E65100,stroke-width:2px,color:#BF360C
+
+    class Start,Advance terminal
+    class Summarize step
+    class AskQ decision
+    class Respawn,AgentRerun rerun

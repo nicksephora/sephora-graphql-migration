@@ -1,0 +1,63 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: 'Helvetica, Arial, sans-serif'
+    fontSize: '13px'
+---
+flowchart TD
+    subgraph Inputs["Stage 3 Inputs"]
+        I1[Codebase analysis from Stage 2]
+        I2[entity-registry.json]
+        I3[supergraph-schema.graphql]
+        I4[standard-components.md<br/>Money, Address, scalars, enums]
+        I5[schema-standards.md<br/>26+ rules]
+        I6[federation-rules.md]
+    end
+
+    Inputs --> SG[sephora-gql-schema-generator]
+
+    SG --> Outputs
+
+    subgraph Outputs["Stage 3 Outputs"]
+        O1[<b>schema.graphql</b><br/>Federation 2 SDL]
+        O2[traceability-matrix.md<br/>Every REST/DGS op → GraphQL]
+        O3[entity-extensions.md<br/>owned / extended / referenced]
+        O4[deprecations.md<br/>Breaking changes inventory]
+        O5[anti-hallucination-report.md<br/>Open questions flagged]
+        O6[generation-summary.json]
+    end
+
+    Outputs --> ReviewDecision{{"⏸ HUMAN REVIEW GATE<br/>GraphQL architect +<br/>consuming-team lead"}}
+
+    ReviewDecision --> Q1[Schema correctness?<br/>• Counts<br/>• Federation directives<br/>• Naming Rule 27<br/>• Auth Rules 30/44/44b]
+    ReviewDecision --> Q2[Entity boundaries?<br/>• Ownership map<br/>• Extensions justified<br/>• References not duplicating]
+    ReviewDecision --> Q3[Open questions?<br/>• OQ-1 to OQ-N<br/>flagged by anti-hallucination]
+    ReviewDecision --> Q4[Standards adoption?<br/>• Money/Address shareable<br/>• Standard scalars/enums<br/>• MCP descriptions]
+
+    Q1 --> Decide{Decision}
+    Q2 --> Decide
+    Q3 --> Decide
+    Q4 --> Decide
+
+    Decide -->|Approve| Stage4[→ Stage 4 Validator]
+    Decide -->|Reject| Feedback[Provide feedback<br/>e.g. 'change Order ownership'<br/>'rename X to Y'<br/>'remove field Z']
+    Feedback --> SG
+
+    classDef inputBlock fill:#E1F5FE,stroke:#0277BD,stroke-width:1.5px,color:#01579B
+    classDef agent fill:#1565C0,stroke:#0D47A1,stroke-width:3px,color:#fff
+    classDef outputBlock fill:#E8F5E9,stroke:#2E7D32,stroke-width:1.5px,color:#1B5E20
+    classDef gate fill:#FFCDD2,stroke:#C62828,stroke-width:2.5px,color:#B71C1C
+    classDef question fill:#FFF8E1,stroke:#F57F17,stroke-width:1.5px,color:#5D4037
+    classDef decision fill:#FFE0B2,stroke:#E65100,stroke-width:2px,color:#BF360C
+    classDef terminal fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    classDef rerun fill:#F8BBD0,stroke:#AD1457,stroke-width:2px,color:#880E4F
+
+    class I1,I2,I3,I4,I5,I6 inputBlock
+    class SG agent
+    class O1,O2,O3,O4,O5,O6 outputBlock
+    class ReviewDecision gate
+    class Q1,Q2,Q3,Q4 question
+    class Decide decision
+    class Stage4 terminal
+    class Feedback rerun

@@ -1,0 +1,113 @@
+{
+  "$schema": "../_schemas/stage-registry.schema.json",
+  "version": "1.0.0",
+  "pipeline": "gql-migration",
+  "description": "GraphQL migration pipeline - analyzes a repository and generates a complete GraphQL migration package",
+  "total_automated_stages": 9,
+  "orchestrated_by": "migrate-to-graphql-skill",
+  "stages": [
+    {
+      "stage_number": 1,
+      "stage_id": "gql-repo-discovery",
+      "agent_id": "sephora-gql-repo-discovery",
+      "phase": "analysis",
+      "description": "Repository discovery, graph context sync, entity registry loading",
+      "input_from": "user (repo URL/name/search)",
+      "output_to": "gql-codebase-analysis",
+      "is_gate": false,
+      "execution_mode": "sequential"
+    },
+    {
+      "stage_number": 2,
+      "stage_id": "gql-codebase-analysis",
+      "agent_id": "sephora-gql-codebase-analyzer",
+      "phase": "analysis",
+      "description": "Codebase analysis: REST/GraphQL/OpenAPI detection, entity candidates, scalar/enum opportunities",
+      "input_from": "gql-repo-discovery",
+      "output_to": "gql-schema-generation",
+      "is_gate": false,
+      "execution_mode": "sequential"
+    },
+    {
+      "stage_number": 3,
+      "stage_id": "gql-schema-generation",
+      "agent_id": "sephora-gql-schema-generator",
+      "phase": "generation",
+      "description": "GraphQL schema generation with federation, entity analysis, anti-hallucination",
+      "input_from": "gql-codebase-analysis",
+      "output_to": "gql-schema-validation",
+      "is_gate": false,
+      "execution_mode": "sequential"
+    },
+    {
+      "stage_number": 4,
+      "stage_id": "gql-schema-validation",
+      "agent_id": "sephora-gql-schema-validator",
+      "phase": "validation",
+      "description": "16-rule schema validation + supergraph composition check",
+      "input_from": "gql-schema-generation",
+      "output_to": "gql-code-generation",
+      "is_gate": true,
+      "execution_mode": "sequential",
+      "retry": {
+        "max_attempts": 3,
+        "on_failure": "fix_schema_and_retry"
+      }
+    },
+    {
+      "stage_number": 5,
+      "stage_id": "gql-code-generation",
+      "agent_id": "sephora-gql-code-generator",
+      "phase": "generation",
+      "description": "Implementation code: resolvers, DataLoaders, error formatting, federation tracing",
+      "input_from": "gql-schema-validation",
+      "output_to": "gql-test-generation",
+      "is_gate": false,
+      "execution_mode": "sequential"
+    },
+    {
+      "stage_number": 6,
+      "stage_id": "gql-test-generation",
+      "agent_id": "sephora-gql-test-generator",
+      "phase": "generation",
+      "description": "Federation tests, performance tests, executable test suites",
+      "input_from": "gql-code-generation",
+      "output_to": "gql-migration-planning",
+      "is_gate": false,
+      "execution_mode": "sequential"
+    },
+    {
+      "stage_number": 7,
+      "stage_id": "gql-migration-planning",
+      "agent_id": "sephora-gql-migration-planner",
+      "phase": "planning",
+      "description": "Migration roadmap, REST mapping, deprecation plan, client impact",
+      "input_from": "gql-test-generation",
+      "output_to": "gql-security-analysis",
+      "is_gate": false,
+      "execution_mode": "sequential"
+    },
+    {
+      "stage_number": 8,
+      "stage_id": "gql-security-analysis",
+      "agent_id": "sephora-gql-security-analyzer",
+      "phase": "validation",
+      "description": "Security/compliance validation (PII, CCPA, PCI-DSS) + cost/performance analysis",
+      "input_from": "gql-migration-planning",
+      "output_to": "gql-quality-gate",
+      "is_gate": false,
+      "execution_mode": "sequential"
+    },
+    {
+      "stage_number": 9,
+      "stage_id": "gql-quality-gate",
+      "agent_id": "sephora-gql-quality-gate",
+      "phase": "validation",
+      "description": "Final validation (11 items) + self-correction quality gate audit",
+      "input_from": "gql-security-analysis",
+      "output_to": "delivery",
+      "is_gate": true,
+      "execution_mode": "sequential"
+    }
+  ]
+}

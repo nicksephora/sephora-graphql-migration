@@ -1,0 +1,47 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: 'Helvetica, Arial, sans-serif'
+    fontSize: '14px'
+---
+flowchart TD
+    S4[Stage 4 — Schema Validator]
+    S4 --> S4Detect{Federated composition<br/>conflicts found?}
+    S4Detect -->|No| S4Pass[PASS]
+    S4Detect -->|Yes| S4Classify[Classify each conflict]
+
+    S4Classify --> CartSide{Resolvable in cart-side<br/>schema alone?}
+    CartSide -->|Yes| AutoFix[Auto-fix or<br/>Rule 43 rename]
+    CartSide -->|No — owner is another team| Document[Document as<br/>cross_team_blocker in<br/>validation-result.json]
+
+    AutoFix --> S4Pass
+    Document --> S4PassCaveat[PASS-WITH-CROSS-TEAM-CAVEAT<br/>next_stage_ready: true<br/>deploy_blocking: true]
+
+    S4Pass --> Continue[Continue Stage 5+]
+    S4PassCaveat --> Continue
+
+    Continue --> S7[Stage 7 — Planner]
+    S7 --> S7Carry[Carries blocker into<br/>planning-summary.json<br/>cross_team_blockers and<br/>migration-roadmap.md<br/>Workstream]
+
+    S7Carry --> S8[Stage 8 — Security]
+    S8 --> S8Carry[Carries forward<br/>in security-cost-result.json]
+
+    S8Carry --> S9[Stage 9 — Quality Gate]
+    S9 --> S9Surface["Surfaces in quality-gate-report.md<br/>and delivery-summary.md<br/>delivery_ready: true<br/>production_deploy_ready: false<br/>(gated on owning team)"]
+
+    S9Surface --> Done([Migration package delivered<br/>with explicit deploy gate])
+
+    classDef stage fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1
+    classDef decision fill:#FFE0B2,stroke:#E65100,stroke-width:2px,color:#BF360C
+    classDef pass fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    classDef caveat fill:#FFF59D,stroke:#F9A825,stroke-width:2px,color:#827717
+    classDef block fill:#FFCDD2,stroke:#C62828,stroke-width:2px,color:#B71C1C
+    classDef terminal fill:#B39DDB,stroke:#4527A0,stroke-width:2px,color:#311B92
+
+    class S4,S5,S6,S7,S8,S9 stage
+    class S4Detect,CartSide decision
+    class S4Pass,AutoFix pass
+    class S4PassCaveat,Document,S7Carry,S8Carry caveat
+    class S9Surface block
+    class Continue,Done terminal
