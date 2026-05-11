@@ -2,19 +2,19 @@
 #
 # https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
-# Default — require review from the GraphQL platform team
-*                                       @Sephora-US-SharedServices/plan-team-admin @prashanthsephora
+# Default
+*                                       @nicksephora
 
-# Migration agents owned by the GraphQL platform team
-/agents/                                @Sephora-US-SharedServices/plan-team-admin @prashanthsephora
+# Migration agents
+/agents/                                @nicksephora
 
-# The migration skill owned by the GraphQL platform team
-/skills/seph-migrate-to-graphql/             @Sephora-US-SharedServices/plan-team-admin @prashanthsephora
+# The migration skill
+/skills/seph-migrate-to-graphql/        @nicksephora
 
-# Hooks and setup scripts — DevOps + GraphQL platform
-/hooks/                                 @Sephora-US-SharedServices/plan-team-admin @Sephora-US-SharedServices/devops-team-admin @prashanthsephora
-/setup.sh                               @Sephora-US-SharedServices/plan-team-admin @Sephora-US-SharedServices/devops-team-admin @prashanthsephora
-/setup.ps1                              @Sephora-US-SharedServices/plan-team-admin @Sephora-US-SharedServices/devops-team-admin @prashanthsephora
+# Hooks and setup scripts
+/hooks/                                 @nicksephora
+/setup.sh                               @nicksephora
+/setup.ps1                              @nicksephora
 
 # Repo-scoped Claude instructions
-/CLAUDE.md                              @Sephora-US-SharedServices/plan-team-admin @prashanthsephora
+/CLAUDE.md                              @nicksephora
