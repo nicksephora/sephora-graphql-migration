@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-schema-generator/input.schema.json",
+  "title": "GQL Schema Generator Agent Input",
+  "description": "Input schema for the GQL Schema Generator Agent (sephora-gql-schema-generator). Generates a federated GraphQL schema from codebase analysis results.",
+  "type": "object",
+  "required": ["analysis_results_path", "output_dir"],
+  "properties": {
+    "analysis_results_path": {
+      "type": "string",
+      "description": "Path to the codebase analysis output JSON from Stage 2",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/analysis-report.json"]
+    },
+    "entity_registry_path": {
+      "type": "string",
+      "description": "Path to the enterprise entity registry for standard scalar/enum reuse"
+    },
+    "supergraph_path": {
+      "type": "string",
+      "description": "Path to the current supergraph schema SDL for federation entity alignment"
+    },
+    "output_dir": {
+      "type": "string",
+      "description": "Directory where generated schema files will be written",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/schema"]
+    },
+    "service_name": {
+      "type": "string",
+      "description": "Name of the subgraph service (used in @key directives and federation metadata)",
+      "examples": ["cart-service", "loyalty-api"]
+    },
+    "federation_version": {
+      "type": "string",
+      "enum": ["1", "2"],
+      "default": "2",
+      "description": "Apollo Federation version to target"
+    },
+    "include_descriptions": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to generate field descriptions from source code comments and naming"
+    },
+    "strict_entity_mode": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, only generates @key entities that exist in the supergraph or entity registry (anti-hallucination)"
+    }
+  }
+}

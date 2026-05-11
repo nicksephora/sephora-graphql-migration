@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-repo-discovery/input.schema.json",
+  "title": "GQL Repo Discovery Agent Input",
+  "description": "Input schema for the GQL Repo Discovery Agent (sephora-gql-repo-discovery). Accepts a repository URL, name, or search term and resolves it to a cloned local repository for analysis.",
+  "type": "object",
+  "required": ["skill_root"],
+  "oneOf": [
+    { "required": ["repo_url"] },
+    { "required": ["repo_name"] },
+    { "required": ["search_term"] }
+  ],
+  "properties": {
+    "repo_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Full GitHub repository URL (e.g., https://github.com/AcmeCorp/my-service)",
+      "examples": ["https://github.com/AcmeCorp/cart-service"]
+    },
+    "repo_name": {
+      "type": "string",
+      "description": "Repository name in org/repo format",
+      "pattern": "^[a-zA-Z0-9_-]+/[a-zA-Z0-9._-]+$",
+      "examples": ["AcmeCorp/cart-service"]
+    },
+    "search_term": {
+      "type": "string",
+      "description": "Search term to find repositories via GitHub CLI",
+      "examples": ["cart service", "loyalty API"]
+    },
+    "skill_root": {
+      "type": "string",
+      "description": "Absolute path to the migrate-to-graphql skill root directory",
+      "examples": ["/Users/dev/sephora-enterprise-context/skills/enterprise-skills/migrate-to-graphql"]
+    },
+    "graph_ref": {
+      "type": "string",
+      "description": "Apollo GraphOS graph reference for supergraph context (e.g., my-graph@current)",
+      "examples": ["sephora-supergraph@prod"]
+    },
+    "github_orgs": {
+      "type": "array",
+      "description": "GitHub organizations to search within",
+      "items": { "type": "string" },
+      "default": ["AcmeCorp"]
+    },
+    "clone_depth": {
+      "type": "integer",
+      "description": "Git clone depth (shallow clone). Use 1 for fastest discovery.",
+      "default": 1,
+      "minimum": 1
+    }
+  }
+}

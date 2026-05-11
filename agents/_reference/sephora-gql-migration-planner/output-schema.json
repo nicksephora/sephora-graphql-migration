@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-migration-planner/output.schema.json",
+  "title": "GQL Migration Planner Agent Output",
+  "description": "Output schema for the GQL Migration Planner Agent (sephora-gql-migration-planner). Contains migration roadmap, REST mapping, deprecation plan, and client impact analysis.",
+  "type": "object",
+  "required": ["status", "agent_id", "artifacts"],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "const": "sephora-gql-migration-planner"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failure", "warning"]
+    },
+    "migration_summary": {
+      "type": "object",
+      "description": "High-level migration summary",
+      "properties": {
+        "total_rest_endpoints": { "type": "integer", "minimum": 0 },
+        "endpoints_mapped": { "type": "integer", "minimum": 0 },
+        "endpoints_unmapped": { "type": "integer", "minimum": 0 },
+        "migration_strategy": { "type": "string" },
+        "estimated_phases": { "type": "integer", "minimum": 1 },
+        "deprecation_timeline_weeks": { "type": "integer" }
+      }
+    },
+    "rest_to_graphql_mapping": {
+      "type": "array",
+      "description": "Mapping of REST endpoints to GraphQL operations",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rest_method": { "type": "string" },
+          "rest_path": { "type": "string" },
+          "graphql_operation": { "type": "string" },
+          "graphql_type": { "type": "string", "enum": ["query", "mutation"] },
+          "migration_phase": { "type": "integer" },
+          "complexity": { "type": "string", "enum": ["low", "medium", "high"] }
+        }
+      }
+    },
+    "client_impact": {
+      "type": "array",
+      "description": "Impact analysis on known API consumers",
+      "items": {
+        "type": "object",
+        "properties": {
+          "client_name": { "type": "string" },
+          "endpoints_affected": { "type": "integer" },
+          "migration_effort": { "type": "string", "enum": ["low", "medium", "high"] },
+          "recommended_action": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Files created during migration planning",
+      "items": {
+        "type": "object",
+        "required": ["artifact_type", "file_path"],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "enum": ["migration-roadmap", "rest-mapping", "deprecation-plan", "client-impact-report"]
+          },
+          "file_path": { "type": "string" }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "error_code": {
+          "type": "string",
+          "enum": ["SCHEMA_NOT_FOUND", "ANALYSIS_NOT_FOUND", "MAPPING_INCOMPLETE", "NO_REST_ENDPOINTS"]
+        },
+        "error_message": { "type": "string" },
+        "recoverable": { "type": "boolean" }
+      }
+    }
+  }
+}

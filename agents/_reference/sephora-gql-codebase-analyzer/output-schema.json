@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-codebase-analyzer/output.schema.json",
+  "title": "GQL Codebase Analyzer Agent Output",
+  "description": "Output schema for the GQL Codebase Analyzer Agent (sephora-gql-codebase-analyzer). Reports REST endpoints, entity candidates, scalar/enum opportunities, and existing GraphQL usage.",
+  "type": "object",
+  "required": ["status", "agent_id", "artifacts"],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "const": "sephora-gql-codebase-analyzer"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failure", "warning"]
+    },
+    "coverage_score": {
+      "type": "number",
+      "description": "Analysis coverage score (0.0-1.0) indicating how much of the codebase was successfully analyzed",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "rest_endpoints": {
+      "type": "array",
+      "description": "Discovered REST endpoints",
+      "items": {
+        "type": "object",
+        "properties": {
+          "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+          "path": { "type": "string" },
+          "source_file": { "type": "string" },
+          "response_type": { "type": "string" }
+        }
+      }
+    },
+    "entity_candidates": {
+      "type": "array",
+      "description": "Potential GraphQL entity types identified from domain models",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "source_class": { "type": "string" },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "is_federation_entity": { "type": "boolean" }
+        }
+      }
+    },
+    "scalar_opportunities": {
+      "type": "array",
+      "description": "Fields that should use enterprise standard scalars",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field_name": { "type": "string" },
+          "recommended_scalar": { "type": "string" },
+          "source_file": { "type": "string" }
+        }
+      }
+    },
+    "enum_opportunities": {
+      "type": "array",
+      "description": "Fields that should use enterprise standard enums",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field_name": { "type": "string" },
+          "recommended_enum": { "type": "string" },
+          "values": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "existing_graphql": {
+      "type": "object",
+      "description": "Existing GraphQL usage detected in the repository",
+      "properties": {
+        "has_schema": { "type": "boolean" },
+        "schema_paths": { "type": "array", "items": { "type": "string" } },
+        "framework": { "type": "string" }
+      }
+    },
+    "openapi_specs": {
+      "type": "array",
+      "description": "OpenAPI/Swagger specification files found",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "version": { "type": "string" },
+          "endpoint_count": { "type": "integer" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Files created during analysis",
+      "items": {
+        "type": "object",
+        "required": ["artifact_type", "file_path"],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "enum": ["analysis-report", "endpoint-inventory", "entity-map", "analysis-cache"]
+          },
+          "file_path": { "type": "string" }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "error_code": {
+          "type": "string",
+          "enum": ["REPO_EMPTY", "UNSUPPORTED_FRAMEWORK", "ANALYSIS_TIMEOUT", "NO_ENDPOINTS_FOUND"]
+        },
+        "error_message": { "type": "string" },
+        "recoverable": { "type": "boolean" }
+      }
+    }
+  }
+}

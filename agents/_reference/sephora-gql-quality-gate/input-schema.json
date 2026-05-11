@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-quality-gate/input.schema.json",
+  "title": "GQL Quality Gate Agent Input",
+  "description": "Input schema for the GQL Quality Gate Agent (sephora-gql-quality-gate). Performs final validation across 11 quality checks and a self-correction audit before delivering the migration package.",
+  "type": "object",
+  "required": ["migration_dir", "schema_path"],
+  "properties": {
+    "migration_dir": {
+      "type": "string",
+      "description": "Root directory of the migration output (contains schema, implementation, tests, reports)",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration"]
+    },
+    "schema_path": {
+      "type": "string",
+      "description": "Path to the validated GraphQL schema SDL file",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/schema/schema.graphql"]
+    },
+    "skill_root": {
+      "type": "string",
+      "description": "Absolute path to the migrate-to-graphql skill root directory (for loading quality criteria)"
+    },
+    "validation_report_path": {
+      "type": "string",
+      "description": "Path to the schema validation report from Stage 4"
+    },
+    "security_report_path": {
+      "type": "string",
+      "description": "Path to the security analysis report from Stage 8"
+    },
+    "migration_plan_path": {
+      "type": "string",
+      "description": "Path to the migration plan from Stage 7"
+    },
+    "test_report_path": {
+      "type": "string",
+      "description": "Path to the test generation report from Stage 6"
+    },
+    "strict_mode": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, any quality check failure blocks delivery"
+    }
+  }
+}

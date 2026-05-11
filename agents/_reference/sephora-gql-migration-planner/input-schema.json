@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-migration-planner/input.schema.json",
+  "title": "GQL Migration Planner Agent Input",
+  "description": "Input schema for the GQL Migration Planner Agent (sephora-gql-migration-planner). Creates migration roadmap, REST-to-GraphQL mapping, deprecation plan, and client impact analysis.",
+  "type": "object",
+  "required": ["schema_path", "analysis_results_path"],
+  "properties": {
+    "schema_path": {
+      "type": "string",
+      "description": "Path to the validated GraphQL schema SDL file",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/schema/schema.graphql"]
+    },
+    "analysis_results_path": {
+      "type": "string",
+      "description": "Path to the codebase analysis output from Stage 2",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/analysis-report.json"]
+    },
+    "validation_reports_path": {
+      "type": "string",
+      "description": "Path to the schema validation report from Stage 4"
+    },
+    "skill_root": {
+      "type": "string",
+      "description": "Absolute path to the migrate-to-graphql skill root directory"
+    },
+    "implementation_dir": {
+      "type": "string",
+      "description": "Path to the generated implementation code from Stage 5"
+    },
+    "test_report_path": {
+      "type": "string",
+      "description": "Path to the test generation report from Stage 6"
+    },
+    "deprecation_timeline_weeks": {
+      "type": "integer",
+      "description": "Number of weeks for REST endpoint deprecation timeline",
+      "default": 12,
+      "minimum": 4,
+      "maximum": 52
+    },
+    "migration_strategy": {
+      "type": "string",
+      "enum": ["strangler-fig", "parallel-run", "big-bang"],
+      "default": "strangler-fig",
+      "description": "Migration strategy to plan for"
+    }
+  }
+}

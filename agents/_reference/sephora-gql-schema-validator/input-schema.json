@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-schema-validator/input.schema.json",
+  "title": "GQL Schema Validator Agent Input",
+  "description": "Input schema for the GQL Schema Validator Agent (sephora-gql-schema-validator). Validates the generated schema against 16 rules and checks supergraph composition.",
+  "type": "object",
+  "required": ["schema_path", "skill_root"],
+  "properties": {
+    "schema_path": {
+      "type": "string",
+      "description": "Path to the generated GraphQL schema SDL file to validate",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/schema/schema.graphql"]
+    },
+    "skill_root": {
+      "type": "string",
+      "description": "Absolute path to the migrate-to-graphql skill root directory (for loading validation rules)"
+    },
+    "service_name": {
+      "type": "string",
+      "description": "Subgraph service name for composition validation",
+      "examples": ["cart-service"]
+    },
+    "graph_ref": {
+      "type": "string",
+      "description": "Apollo GraphOS graph reference for supergraph composition check",
+      "examples": ["sephora-supergraph@prod"]
+    },
+    "supergraph_path": {
+      "type": "string",
+      "description": "Path to the current supergraph schema for local composition check (used when graph_ref is unavailable)"
+    },
+    "entity_registry_path": {
+      "type": "string",
+      "description": "Path to entity registry for standard type validation"
+    },
+    "strict_mode": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, warnings are treated as errors"
+    },
+    "retry_attempt": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 3,
+      "description": "Current retry attempt number (Stage 4 supports up to 3 retries)"
+    }
+  }
+}

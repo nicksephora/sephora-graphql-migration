@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-test-generator/input.schema.json",
+  "title": "GQL Test Generator Agent Input",
+  "description": "Input schema for the GQL Test Generator Agent (sephora-gql-test-generator). Generates federation tests, performance tests, and executable test suites for the GraphQL migration.",
+  "type": "object",
+  "required": ["schema_path", "implementation_dir"],
+  "properties": {
+    "schema_path": {
+      "type": "string",
+      "description": "Path to the validated GraphQL schema SDL file",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/schema/schema.graphql"]
+    },
+    "implementation_dir": {
+      "type": "string",
+      "description": "Path to the generated implementation code directory",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/implementation"]
+    },
+    "supergraph_path": {
+      "type": "string",
+      "description": "Path to supergraph schema for federation integration testing"
+    },
+    "entity_registry_path": {
+      "type": "string",
+      "description": "Path to entity registry for scalar/enum test data generation"
+    },
+    "test_framework": {
+      "type": "string",
+      "enum": ["jest", "vitest", "junit", "pytest"],
+      "default": "jest",
+      "description": "Test framework to generate tests for"
+    },
+    "include_federation_tests": {
+      "type": "boolean",
+      "default": true,
+      "description": "Generate federation-specific tests (entity resolution, _service SDL, _entities query)"
+    },
+    "include_performance_tests": {
+      "type": "boolean",
+      "default": true,
+      "description": "Generate performance benchmark tests (query complexity, response time)"
+    },
+    "output_dir": {
+      "type": "string",
+      "description": "Directory where test files will be written (defaults to implementation_dir/__tests__)"
+    }
+  }
+}

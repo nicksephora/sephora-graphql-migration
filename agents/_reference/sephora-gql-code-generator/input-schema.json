@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-code-generator/input.schema.json",
+  "title": "GQL Code Generator Agent Input",
+  "description": "Input schema for the GQL Code Generator Agent (sephora-gql-code-generator). Generates implementation code including resolvers, DataLoaders, error formatting, and federation tracing.",
+  "type": "object",
+  "required": ["schema_path", "output_dir"],
+  "properties": {
+    "schema_path": {
+      "type": "string",
+      "description": "Path to the validated GraphQL schema SDL file",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/schema/schema.graphql"]
+    },
+    "entity_registry_path": {
+      "type": "string",
+      "description": "Path to the enterprise entity registry for scalar resolver generation"
+    },
+    "framework": {
+      "type": "string",
+      "enum": ["apollo-server", "spring-graphql", "graphql-java", "dgs-framework", "nestjs-graphql"],
+      "default": "apollo-server",
+      "description": "Target GraphQL framework for code generation"
+    },
+    "output_dir": {
+      "type": "string",
+      "description": "Directory where generated implementation code will be written",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/implementation"]
+    },
+    "language": {
+      "type": "string",
+      "enum": ["typescript", "java", "kotlin"],
+      "default": "typescript",
+      "description": "Target programming language"
+    },
+    "include_dataloader": {
+      "type": "boolean",
+      "default": true,
+      "description": "Generate DataLoader implementations for batched entity resolution"
+    },
+    "include_error_formatting": {
+      "type": "boolean",
+      "default": true,
+      "description": "Generate error formatting middleware for standardized GraphQL error responses"
+    },
+    "include_federation_tracing": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include Apollo Federation tracing configuration"
+    },
+    "analysis_results_path": {
+      "type": "string",
+      "description": "Path to the codebase analysis output for source mapping context"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-quality-gate/output.schema.json",
+  "title": "GQL Quality Gate Agent Output",
+  "description": "Output schema for the GQL Quality Gate Agent (sephora-gql-quality-gate). Reports final quality assessment, self-correction audit results, and delivery readiness.",
+  "type": "object",
+  "required": ["status", "agent_id", "artifacts"],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "const": "sephora-gql-quality-gate"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failure", "warning"]
+    },
+    "overall_quality_score": {
+      "type": "number",
+      "description": "Aggregate quality score across all 11 checks (0.0-1.0)",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "checks_passed": {
+      "type": "integer",
+      "description": "Number of quality checks that passed",
+      "minimum": 0
+    },
+    "checks_total": {
+      "type": "integer",
+      "description": "Total number of quality checks (11)",
+      "minimum": 0
+    },
+    "quality_checks": {
+      "type": "array",
+      "description": "Individual quality check results",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_id": { "type": "string" },
+          "check_name": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "severity": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "message": { "type": "string" },
+          "details": { "type": "string" }
+        }
+      }
+    },
+    "self_correction_audit": {
+      "type": "object",
+      "description": "Self-correction audit results (checks for hallucinations, inconsistencies, missing artifacts)",
+      "properties": {
+        "passed": { "type": "boolean" },
+        "hallucinations_detected": { "type": "integer", "minimum": 0 },
+        "inconsistencies_detected": { "type": "integer", "minimum": 0 },
+        "missing_artifacts": { "type": "array", "items": { "type": "string" } },
+        "corrections_applied": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "delivery_ready": {
+      "type": "boolean",
+      "description": "Whether the migration package is ready for delivery"
+    },
+    "delivery_package": {
+      "type": "object",
+      "description": "Summary of the delivery package contents",
+      "properties": {
+        "total_files": { "type": "integer" },
+        "schema_files": { "type": "integer" },
+        "implementation_files": { "type": "integer" },
+        "test_files": { "type": "integer" },
+        "documentation_files": { "type": "integer" }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Files created during quality gate validation",
+      "items": {
+        "type": "object",
+        "required": ["artifact_type", "file_path"],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "enum": ["quality-report", "self-correction-audit", "delivery-manifest", "summary-report"]
+          },
+          "file_path": { "type": "string" }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "error_code": {
+          "type": "string",
+          "enum": ["MIGRATION_DIR_MISSING", "CRITICAL_CHECK_FAILED", "SELF_CORRECTION_FAILED", "INCOMPLETE_PACKAGE"]
+        },
+        "error_message": { "type": "string" },
+        "recoverable": { "type": "boolean" }
+      }
+    }
+  }
+}

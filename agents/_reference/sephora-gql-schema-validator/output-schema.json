@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-schema-validator/output.schema.json",
+  "title": "GQL Schema Validator Agent Output",
+  "description": "Output schema for the GQL Schema Validator Agent (sephora-gql-schema-validator). Reports validation results, quality score, and composition check outcome.",
+  "type": "object",
+  "required": ["status", "agent_id", "artifacts"],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "const": "sephora-gql-schema-validator"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failure", "warning"]
+    },
+    "quality_score": {
+      "type": "number",
+      "description": "Schema quality score (0.0-1.0) based on rule pass rate",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "rules_passed": {
+      "type": "integer",
+      "description": "Number of validation rules that passed",
+      "minimum": 0
+    },
+    "rules_total": {
+      "type": "integer",
+      "description": "Total number of validation rules checked",
+      "minimum": 0
+    },
+    "validation_results": {
+      "type": "array",
+      "description": "Individual rule validation results",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": { "type": "string" },
+          "rule_name": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "severity": { "type": "string", "enum": ["error", "warning", "info"] },
+          "message": { "type": "string" },
+          "fix_suggestion": { "type": "string" }
+        }
+      }
+    },
+    "composition_check": {
+      "type": "object",
+      "description": "Supergraph composition check result",
+      "properties": {
+        "passed": { "type": "boolean" },
+        "method": { "type": "string", "enum": ["rover_check", "local_composition", "skipped"] },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Files created during validation",
+      "items": {
+        "type": "object",
+        "required": ["artifact_type", "file_path"],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "enum": ["validation-report", "composition-report", "fixed-schema"]
+          },
+          "file_path": { "type": "string" }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "error_code": {
+          "type": "string",
+          "enum": ["SCHEMA_PARSE_ERROR", "COMPOSITION_FAILED", "CRITICAL_RULE_VIOLATION", "MAX_RETRIES_EXCEEDED"]
+        },
+        "error_message": { "type": "string" },
+        "recoverable": { "type": "boolean" }
+      }
+    }
+  }
+}

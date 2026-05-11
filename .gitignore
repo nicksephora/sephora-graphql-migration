@@ -1,0 +1,15 @@
+.DS_Store
+*.bak
+*.tmp
+node_modules/
+
+# Local Claude state
+.claude/
+
+# Editor cruft
+.vscode/
+.idea/
+*.swp
+
+# Migration runtime artifacts (per-engineer caches; never committed)
+**/.cache/

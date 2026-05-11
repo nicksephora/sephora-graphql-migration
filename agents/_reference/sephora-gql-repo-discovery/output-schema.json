@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-repo-discovery/output.schema.json",
+  "title": "GQL Repo Discovery Agent Output",
+  "description": "Output schema for the GQL Repo Discovery Agent (sephora-gql-repo-discovery). Provides the resolved repository path, entity registry, and graph context for downstream stages.",
+  "type": "object",
+  "required": ["status", "agent_id", "artifacts"],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "const": "sephora-gql-repo-discovery"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failure", "warning"],
+      "description": "Overall discovery result"
+    },
+    "repo_path": {
+      "type": "string",
+      "description": "Absolute path to the cloned/resolved repository"
+    },
+    "repo_metadata": {
+      "type": "object",
+      "description": "Repository metadata extracted during discovery",
+      "properties": {
+        "name": { "type": "string" },
+        "organization": { "type": "string" },
+        "default_branch": { "type": "string" },
+        "language": { "type": "string" },
+        "framework": { "type": "string" }
+      }
+    },
+    "entity_registry_path": {
+      "type": "string",
+      "description": "Path to the loaded entity registry JSON (enterprise standard scalars/enums)"
+    },
+    "entity_count": {
+      "type": "integer",
+      "description": "Number of entities loaded from the entity registry",
+      "minimum": 0
+    },
+    "supergraph_context": {
+      "type": "object",
+      "description": "Supergraph context synced from Apollo GraphOS",
+      "properties": {
+        "graph_ref": { "type": "string" },
+        "subgraph_count": { "type": "integer" },
+        "schema_path": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Files created during discovery",
+      "items": {
+        "type": "object",
+        "required": ["artifact_type", "file_path"],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "enum": ["entity-registry", "supergraph-schema", "repo-metadata", "analysis-cache"]
+          },
+          "file_path": { "type": "string" }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "error_code": {
+          "type": "string",
+          "enum": ["REPO_NOT_FOUND", "CLONE_FAILED", "GRAPH_SYNC_FAILED", "ENTITY_REGISTRY_MISSING"]
+        },
+        "error_message": { "type": "string" },
+        "recoverable": { "type": "boolean" }
+      }
+    }
+  }
+}

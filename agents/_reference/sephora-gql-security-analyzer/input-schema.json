@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-security-analyzer/input.schema.json",
+  "title": "GQL Security Analyzer Agent Input",
+  "description": "Input schema for the GQL Security Analyzer Agent (sephora-gql-security-analyzer). Performs security and compliance validation including PII detection, CCPA, PCI-DSS checks, and cost/performance analysis.",
+  "type": "object",
+  "required": ["schema_path", "service_name"],
+  "properties": {
+    "schema_path": {
+      "type": "string",
+      "description": "Path to the validated GraphQL schema SDL file",
+      "examples": ["/Users/dev/workspace/cart-service/.gql-migration/schema/schema.graphql"]
+    },
+    "service_name": {
+      "type": "string",
+      "description": "Service name for compliance context and reporting",
+      "examples": ["cart-service", "loyalty-api"]
+    },
+    "strict_mode": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, PII exposure and compliance warnings are treated as blocking errors"
+    },
+    "endpoint_count": {
+      "type": "integer",
+      "description": "Number of GraphQL endpoints/operations for cost estimation",
+      "minimum": 0
+    },
+    "implementation_dir": {
+      "type": "string",
+      "description": "Path to generated implementation code for security pattern analysis"
+    },
+    "migration_plan_path": {
+      "type": "string",
+      "description": "Path to the migration plan from Stage 7 for threat surface analysis"
+    },
+    "compliance_frameworks": {
+      "type": "array",
+      "description": "Compliance frameworks to validate against",
+      "items": {
+        "type": "string",
+        "enum": ["CCPA", "PCI-DSS", "GDPR", "SOC2", "HIPAA"]
+      },
+      "default": ["CCPA", "PCI-DSS"]
+    },
+    "pii_field_patterns": {
+      "type": "array",
+      "description": "Additional field name patterns to flag as potential PII (regex)",
+      "items": { "type": "string" },
+      "default": ["email", "phone", "ssn", "address", "birth", "credit_card", "password"]
+    }
+  }
+}

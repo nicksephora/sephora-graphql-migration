@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sephora.com/schemas/gql-migration/agents/gql-schema-generator/output.schema.json",
+  "title": "GQL Schema Generator Agent Output",
+  "description": "Output schema for the GQL Schema Generator Agent (sephora-gql-schema-generator). Contains the generated schema path, type counts, and federation metadata.",
+  "type": "object",
+  "required": ["status", "agent_id", "artifacts"],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "const": "sephora-gql-schema-generator"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failure", "warning"]
+    },
+    "schema_path": {
+      "type": "string",
+      "description": "Path to the generated schema SDL file"
+    },
+    "schema_stats": {
+      "type": "object",
+      "description": "Statistics about the generated schema",
+      "properties": {
+        "type_count": { "type": "integer", "minimum": 0 },
+        "query_count": { "type": "integer", "minimum": 0 },
+        "mutation_count": { "type": "integer", "minimum": 0 },
+        "entity_count": { "type": "integer", "minimum": 0 },
+        "scalar_count": { "type": "integer", "minimum": 0 },
+        "enum_count": { "type": "integer", "minimum": 0 },
+        "federation_version": { "type": "string" }
+      }
+    },
+    "entity_analysis": {
+      "type": "array",
+      "description": "Federation entity analysis results",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity_name": { "type": "string" },
+          "key_fields": { "type": "array", "items": { "type": "string" } },
+          "is_extension": { "type": "boolean" },
+          "source": { "type": "string", "enum": ["codebase", "supergraph", "entity-registry"] }
+        }
+      }
+    },
+    "anti_hallucination_report": {
+      "type": "object",
+      "description": "Report on hallucination prevention measures applied",
+      "properties": {
+        "entities_suppressed": { "type": "integer" },
+        "fields_suppressed": { "type": "integer" },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Files created during schema generation",
+      "items": {
+        "type": "object",
+        "required": ["artifact_type", "file_path"],
+        "properties": {
+          "artifact_type": {
+            "type": "string",
+            "enum": ["schema-sdl", "entity-analysis", "generation-report"]
+          },
+          "file_path": { "type": "string" }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "error_code": {
+          "type": "string",
+          "enum": ["NO_TYPES_GENERATED", "ENTITY_CONFLICT", "FEDERATION_ERROR", "ANALYSIS_INVALID"]
+        },
+        "error_message": { "type": "string" },
+        "recoverable": { "type": "boolean" }
+      }
+    }
+  }
+}
