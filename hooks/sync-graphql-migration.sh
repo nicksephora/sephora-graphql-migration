@@ -153,17 +153,17 @@ step "[2/4] Syncing GraphQL migration agents..."
 mkdir -p "$HOME/.claude/agents"
 cp -Rf "$REPO_DIR/agents/." "$HOME/.claude/agents/"
 
-# 3. Sync the migrate-to-graphql skill
-step "[3/4] Syncing migrate-to-graphql skill..."
-SKILL_DIR="$REPO_DIR/skills/migrate-to-graphql"
+# 3. Sync the seph-migrate-to-graphql skill
+step "[3/4] Syncing seph-migrate-to-graphql skill..."
+SKILL_DIR="$REPO_DIR/skills/seph-migrate-to-graphql"
 if [ -f "$SKILL_DIR/SKILL.md" ]; then
   skill_name=$(awk '/^---$/{n++; next} n==1 && /^name: /{sub(/^name: */, ""); print; exit}' "$SKILL_DIR/SKILL.md")
-  [ -z "$skill_name" ] && skill_name="migrate-to-graphql"
+  [ -z "$skill_name" ] && skill_name="seph-migrate-to-graphql"
   target="$HOME/.claude/skills/$skill_name"
   mkdir -p "$target"
   cp -Rf "$SKILL_DIR"/* "$target/"
 else
-  echo "WARNING: skills/migrate-to-graphql/SKILL.md not found — skipping skill sync" >&2
+  echo "WARNING: skills/seph-migrate-to-graphql/SKILL.md not found — skipping skill sync" >&2
 fi
 
 # 4. Self-update this script (skip in local mode — no hook to update)
@@ -229,7 +229,7 @@ if $SETUP; then
   echo "Done!"
   echo "  Source:   $REPO_DIR$(if $LOCAL; then echo ' (local)'; else echo " (branch: $BRANCH)"; fi)"
   echo "  Agents:   ~/.claude/agents/sephora-gql-*"
-  echo "  Skill:    ~/.claude/skills/migrate-to-graphql/"
+  echo "  Skill:    ~/.claude/skills/seph-migrate-to-graphql/"
   if $LOCAL; then
     echo "  Hook:     removed (local mode — no auto-sync from remote)"
     echo "  Sync:     manual only (re-run setup --local to refresh)"

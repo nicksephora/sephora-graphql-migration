@@ -14,7 +14,7 @@
     "entity_registry_path": {
       "type": "string",
       "description": "Path to the enterprise entity registry JSON",
-      "examples": ["/Users/dev/sephora-enterprise-context/skills/enterprise-skills/migrate-to-graphql/data/entity-registry.json"]
+      "examples": ["/Users/dev/sephora-enterprise-context/skills/enterprise-skills/seph-migrate-to-graphql/data/entity-registry.json"]
     },
     "analysis_cache_path": {
       "type": "string",

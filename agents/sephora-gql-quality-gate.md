@@ -10,7 +10,7 @@ tools: [Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion, Skill]
 
 **Agent**: `sephora-gql-quality-gate`
 **Stage**: `gql-quality-gate` | Stage 9 (FINAL) in GQL Migration Pipeline
-**Type**: Skill-level (runs as part of `migrate-to-graphql` skill pipeline)
+**Type**: Skill-level (runs as part of `seph-migrate-to-graphql` skill pipeline)
 
 ---
 

@@ -13,7 +13,7 @@
     },
     "skill_root": {
       "type": "string",
-      "description": "Absolute path to the migrate-to-graphql skill root directory (for loading validation rules)"
+      "description": "Absolute path to the seph-migrate-to-graphql skill root directory (for loading validation rules)"
     },
     "service_name": {
       "type": "string",

@@ -10,7 +10,7 @@ tools: [Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion]
 
 **Agent**: `sephora-gql-security-analyzer`
 **Stage**: `gql-security-analysis` | Stage 8 in GQL Migration Pipeline
-**Type**: Skill-level (runs as part of `migrate-to-graphql` skill pipeline)
+**Type**: Skill-level (runs as part of `seph-migrate-to-graphql` skill pipeline)
 
 ---
 

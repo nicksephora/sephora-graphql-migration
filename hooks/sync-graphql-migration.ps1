@@ -122,12 +122,12 @@ try {
   New-Item -ItemType Directory -Force -Path $agentsTarget | Out-Null
   Copy-Item -Recurse -Force "$repoDir\agents\*" $agentsTarget
 
-  # 3. Sync the migrate-to-graphql skill
-  Step "[3/4] Syncing migrate-to-graphql skill..."
-  $skillDir = "$repoDir\skills\migrate-to-graphql"
+  # 3. Sync the seph-migrate-to-graphql skill
+  Step "[3/4] Syncing seph-migrate-to-graphql skill..."
+  $skillDir = "$repoDir\skills\seph-migrate-to-graphql"
   $skillMd = Join-Path $skillDir "SKILL.md"
   if (Test-Path $skillMd) {
-    $skillName = "migrate-to-graphql"
+    $skillName = "seph-migrate-to-graphql"
     $content = Get-Content $skillMd -Raw
     if ($content -match '(?ms)^---\s*\n.*?^name:\s*(.+?)\s*$.*?^---') {
       $skillName = $Matches[1]
@@ -136,7 +136,7 @@ try {
     New-Item -ItemType Directory -Force -Path $skillTarget | Out-Null
     Copy-Item -Recurse -Force "$skillDir\*" $skillTarget
   } else {
-    Write-Warning "skills\migrate-to-graphql\SKILL.md not found - skipping skill sync"
+    Write-Warning "skills\seph-migrate-to-graphql\SKILL.md not found - skipping skill sync"
   }
 
   # 4. Self-update this script (skip in local mode)
@@ -216,7 +216,7 @@ try {
     $sourceLabel = if ($Local) { "$repoDir (local)" } else { "$repoDir (branch: $branchName)" }
     Write-Host "  Source:    $sourceLabel"
     Write-Host "  Agents:    $HOME\.claude\agents\sephora-gql-*"
-    Write-Host "  Skill:     $HOME\.claude\skills\migrate-to-graphql\"
+    Write-Host "  Skill:     $HOME\.claude\skills\seph-migrate-to-graphql\"
     if ($Local) {
       Write-Host "  Hook:      removed (local mode - no auto-sync from remote)"
       Write-Host "  Sync:      manual only (re-run setup -Local to refresh)"

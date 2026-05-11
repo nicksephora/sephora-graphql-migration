@@ -3,7 +3,7 @@
 Specialized tooling for REST→GraphQL service migrations and federated schema generation at Sephora.
 
 This repo contains:
-- The **`migrate-to-graphql` skill** — a 9-stage pipeline that produces a migration package (schema, roadmap, deprecation plan, client impact, security analysis) from a REST service.
+- The **`seph-migrate-to-graphql` skill** — a 9-stage pipeline that produces a migration package (schema, roadmap, deprecation plan, client impact, security analysis) from a REST service.
 - **9 `sephora-gql-*` agents** that implement the pipeline phases (codebase analysis, schema generation, validation, migration planning, code generation, test generation, security analysis, quality gate, repo discovery).
 
 ## What this repo is NOT
@@ -37,12 +37,12 @@ After both are set up, restart Claude Code. Both repos auto-sync on session star
 In Claude Code, invoke the migration skill:
 
 ```
-/migrate-to-graphql
+/seph-migrate-to-graphql
 ```
 
 The skill walks the 9-stage pipeline and produces a migration package under your project's working directory. Engineers then take that package, write a one-pager around it, and feed it into the SDLC pipeline (in `sephora-enterprise-context`) as Stage 0/1 input.
 
-See `skills/migrate-to-graphql/QUICKSTART.md` for the fast path and `skills/migrate-to-graphql/SKILL.md` for full reference.
+See `skills/seph-migrate-to-graphql/QUICKSTART.md` for the fast path and `skills/seph-migrate-to-graphql/SKILL.md` for full reference.
 
 ## Layout
 
@@ -55,7 +55,7 @@ See `skills/migrate-to-graphql/QUICKSTART.md` for the fast path and `skills/migr
 │   ├── sync-graphql-migration.sh            # Main sync (Bash)
 │   └── sync-graphql-migration.ps1           # Main sync (PowerShell)
 ├── .github/CODEOWNERS
-├── skills/migrate-to-graphql/               # The skill
+├── skills/seph-migrate-to-graphql/               # The skill
 └── agents/                                  # 9 sephora-gql-* agents + _reference/
 ```
 

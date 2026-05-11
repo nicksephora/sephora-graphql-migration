@@ -10,7 +10,7 @@ tools: [Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion]
 
 **Agent**: `sephora-gql-test-generator`
 **Stage**: `gql-test-generation` | Stage 6 in GQL Migration Pipeline
-**Execution Model**: Claude Code Agent tool (via /migrate-to-graphql skill)
+**Execution Model**: Claude Code Agent tool (via /seph-migrate-to-graphql skill)
 
 ---
 

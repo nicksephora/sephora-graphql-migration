@@ -1,0 +1,82 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: 'Helvetica, Arial, sans-serif'
+    fontSize: '14px'
+---
+flowchart TD
+    Start([User invokes /seph-migrate-to-graphql REPO_URL])
+    Start --> S1
+
+    subgraph S1G["Stage 1 — Repo Discovery"]
+        S1[sephora-gql-repo-discovery]
+        S1Gate["👁 show &amp; continue"]
+        S1 --> S1Gate
+    end
+
+    subgraph S2G["Stage 2 — Codebase Analysis"]
+        S2[sephora-gql-codebase-analyzer]
+        S2Gate["⏸ BLOCKING<br/>tech lead<br/>domain owner"]
+        S2 --> S2Gate
+    end
+
+    subgraph S3G["Stage 3 — Schema Generation"]
+        S3[sephora-gql-schema-generator]
+        S3Gate["⏸ BLOCKING<br/>GraphQL architect<br/>consuming-team lead"]
+        S3 --> S3Gate
+    end
+
+    subgraph S4G["Stage 4 — Schema Validation [GATE]"]
+        S4[sephora-gql-schema-validator]
+        S4Gate["👁 auto-fix diff<br/>architect notified"]
+        S4 --> S4Gate
+    end
+
+    subgraph S5G["Stage 5 — Code Generation"]
+        S5[sephora-gql-code-generator]
+    end
+
+    subgraph S6G["Stage 6 — Test Generation"]
+        S6[sephora-gql-test-generator]
+    end
+
+    subgraph S7G["Stage 7 — Migration Planning"]
+        S7[sephora-gql-migration-planner]
+        S7Gate["⏸ BLOCKING<br/>EM<br/>client teams"]
+        S7 --> S7Gate
+    end
+
+    subgraph S8G["Stage 8 — Security &amp; Cost"]
+        S8[sephora-gql-security-analyzer]
+        S8Gate["⏸ BLOCKING<br/>security<br/>privacy"]
+        S8 --> S8Gate
+    end
+
+    subgraph S9G["Stage 9 — Quality Gate [GATE]"]
+        S9[sephora-gql-quality-gate]
+        S9Gate["👁 stakeholders<br/>delivery summary"]
+        S9 --> S9Gate
+    end
+
+    Done([Migration package delivered])
+
+    S1Gate -.continue.-> S2
+    S2Gate -.approve.-> S3
+    S3Gate -.approve.-> S4
+    S4Gate -.continue.-> S5
+    S5 --> S6
+    S6 --> S7
+    S7Gate -.approve.-> S8
+    S8Gate -.approve.-> S9
+    S9Gate -.continue.-> Done
+
+    classDef stage fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1
+    classDef gateInfo fill:#FFF8E1,stroke:#F57F17,stroke-width:1.5px,color:#5D4037
+    classDef gateBlock fill:#FFCDD2,stroke:#C62828,stroke-width:2.5px,color:#B71C1C
+    classDef terminal fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+
+    class S1,S2,S3,S4,S5,S6,S7,S8,S9 stage
+    class S1Gate,S4Gate,S9Gate gateInfo
+    class S2Gate,S3Gate,S7Gate,S8Gate gateBlock
+    class Start,Done terminal

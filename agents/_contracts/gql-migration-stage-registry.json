@@ -4,7 +4,7 @@
   "pipeline": "gql-migration",
   "description": "GraphQL migration pipeline - analyzes a repository and generates a complete GraphQL migration package",
   "total_automated_stages": 9,
-  "orchestrated_by": "migrate-to-graphql-skill",
+  "orchestrated_by": "seph-migrate-to-graphql-skill",
   "stages": [
     {
       "stage_number": 1,

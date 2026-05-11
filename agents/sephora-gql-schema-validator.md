@@ -10,7 +10,7 @@ tools: [Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion, Skill]
 
 **Agent**: `sephora-gql-schema-validator`
 **Stage**: `gql-schema-validation` | Stage 4 in GQL Migration Pipeline
-**Execution Model**: Claude Code Agent tool (via /migrate-to-graphql skill)
+**Execution Model**: Claude Code Agent tool (via /seph-migrate-to-graphql skill)
 
 ---
 

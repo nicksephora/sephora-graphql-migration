@@ -23,7 +23,7 @@ Discover the target repository, ensure graph context is fresh, and load the enti
 |-------|--------|
 | Repo URL, name, or search term; `$SKILL_ROOT` path | Repo metadata (owner, name, language, framework), loaded graph context state, entity ownership map |
 
-Working directory: `$SKILL_ROOT` (the migrate-to-graphql skill directory)
+Working directory: `$SKILL_ROOT` (the seph-migrate-to-graphql skill directory)
 
 ## 1.1: Repository Discovery
 

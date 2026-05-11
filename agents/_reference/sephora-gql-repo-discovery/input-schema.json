@@ -30,8 +30,8 @@
     },
     "skill_root": {
       "type": "string",
-      "description": "Absolute path to the migrate-to-graphql skill root directory",
-      "examples": ["/Users/dev/sephora-enterprise-context/skills/enterprise-skills/migrate-to-graphql"]
+      "description": "Absolute path to the seph-migrate-to-graphql skill root directory",
+      "examples": ["/Users/dev/sephora-enterprise-context/skills/enterprise-skills/seph-migrate-to-graphql"]
     },
     "graph_ref": {
       "type": "string",

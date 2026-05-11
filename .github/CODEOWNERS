@@ -9,7 +9,7 @@
 /agents/                                @Sephora-US-SharedServices/plan-team-admin @prashanthsephora
 
 # The migration skill owned by the GraphQL platform team
-/skills/migrate-to-graphql/             @Sephora-US-SharedServices/plan-team-admin @prashanthsephora
+/skills/seph-migrate-to-graphql/             @Sephora-US-SharedServices/plan-team-admin @prashanthsephora
 
 # Hooks and setup scripts — DevOps + GraphQL platform
 /hooks/                                 @Sephora-US-SharedServices/plan-team-admin @Sephora-US-SharedServices/devops-team-admin @prashanthsephora

@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repository Is
 
-This is **sephora-graphql-migration** — Sephora's specialized tooling for REST→GraphQL service migrations and federated schema generation. It contains the `migrate-to-graphql` skill (a 9-stage pipeline that produces a migration package: schema, roadmap, deprecation plan, client impact, security analysis) and 9 supporting `sephora-gql-*` agents.
+This is **sephora-graphql-migration** — Sephora's specialized tooling for REST→GraphQL service migrations and federated schema generation. It contains the `seph-migrate-to-graphql` skill (a 9-stage pipeline that produces a migration package: schema, roadmap, deprecation plan, client impact, security analysis) and 9 supporting `sephora-gql-*` agents.
 
 **This repo is the toolchain. It is NOT enterprise governance.** GraphQL governance — federation rules, entity registry, schema standards (R1–R48), standard components (Money, Address, country/locale enums) — lives in [`sephora-enterprise-context`](https://github.com/Sephora-US-SharedServices/sephora-enterprise-context) under `agents/_reference/_shared/graphql/` and `architecture-principles/graphql-*.md`. This repo's agents and skill **read** that material at runtime; they never duplicate or fork it.
 
 ### When to Work in This Repository
 
 **DO work here when:**
-- Improving the `migrate-to-graphql` skill (commands, prompts, framework templates)
+- Improving the `seph-migrate-to-graphql` skill (commands, prompts, framework templates)
 - Updating the 9 `sephora-gql-*` migration agents (codebase analysis, schema generation, validation, etc.)
 - Adding new framework templates for the migration's code-generation step
 - Updating the migration pipeline's stage registry or output contract
@@ -34,7 +34,7 @@ sephora-graphql-migration/
 ├── .github/
 │   └── CODEOWNERS
 ├── skills/
-│   └── migrate-to-graphql/                  # The skill: SKILL.md + commands/ + context/ + templates/
+│   └── seph-migrate-to-graphql/                  # The skill: SKILL.md + commands/ + context/ + templates/
 └── agents/
     ├── sephora-gql-codebase-analyzer.md     # 9 agents at agents/ root
     ├── sephora-gql-migration-planner.md
@@ -63,13 +63,13 @@ The `hooks/` directory contains a single sync script in both Bash (`.sh`) and Po
 The hook does NOT register MCP servers, configure environment variables, or set up `SEPHORA_PROJECT_DOCS` — those are sephora-enterprise-context's responsibility. This hook only:
 1. Verifies sephora-enterprise-context is checked out and current
 2. Syncs `agents/` → `~/.claude/agents/` (additive — does not touch `_reference/_shared/`)
-3. Syncs `skills/migrate-to-graphql/` → `~/.claude/skills/migrate-to-graphql/`
+3. Syncs `skills/seph-migrate-to-graphql/` → `~/.claude/skills/seph-migrate-to-graphql/`
 4. Verifies Apollo Rover CLI is installed (used by the migration pipeline)
 
 ## Content Rules
 
 - **agents/**: Each agent is a flat `.md` file with YAML frontmatter at the `agents/` root. Reference material (schemas, examples, configs) lives in `_reference/sephora-gql-<agent>/`. Changes are treated as production changes.
-- **skills/migrate-to-graphql/**: The skill is a self-contained directory with `SKILL.md`, `commands/`, `context/`, `templates/`, `docs/`. Path references inside the skill point at `~/.claude/agents/_reference/_shared/graphql/...` for governance content (NOT at any local `graph_context/` or `context/` copy).
+- **skills/seph-migrate-to-graphql/**: The skill is a self-contained directory with `SKILL.md`, `commands/`, `context/`, `templates/`, `docs/`. Path references inside the skill point at `~/.claude/agents/_reference/_shared/graphql/...` for governance content (NOT at any local `graph_context/` or `context/` copy).
 
 **File naming**: lower-case hyphenated for all files except where existing conventions mandate otherwise (`.github/CODEOWNERS`, etc.).
 
@@ -135,9 +135,9 @@ The migration toolchain produces a **document package**, not running code. Engin
 
 ## Key References
 
-- `skills/migrate-to-graphql/SKILL.md` — main entry point for the migration skill
-- `skills/migrate-to-graphql/QUICKSTART.md` — fast path for first-time users
-- `skills/migrate-to-graphql/commands/graphql/` — sub-commands the skill orchestrator calls
+- `skills/seph-migrate-to-graphql/SKILL.md` — main entry point for the migration skill
+- `skills/seph-migrate-to-graphql/QUICKSTART.md` — fast path for first-time users
+- `skills/seph-migrate-to-graphql/commands/graphql/` — sub-commands the skill orchestrator calls
 - `agents/_reference/sephora-gql-<agent>/` — per-agent schemas, examples, config docs
 - **In `sephora-enterprise-context` (dependency)**:
   - `architecture-principles/graphql-federation.md` — Federation 2 rules, scalars, composition gate

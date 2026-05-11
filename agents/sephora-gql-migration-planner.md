@@ -10,7 +10,7 @@ tools: [Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion]
 
 **Agent**: `sephora-gql-migration-planner`
 **Stage**: `gql-migration-planning` | Stage 7 in GQL Migration Pipeline
-**Type**: Skill-level (runs as part of `migrate-to-graphql` skill pipeline)
+**Type**: Skill-level (runs as part of `seph-migrate-to-graphql` skill pipeline)
 
 ---
 
@@ -24,7 +24,7 @@ Assemble all migration planning documentation. Generate roadmap from template, m
 
 **Context Files**:
 - `$SKILL_ROOT/context/output-manifest.md` — Complete file list and output location rules
-- `$SKILL_ROOT/templates/migrate-to-graphql/` — Templates for roadmap, client impact, deprecation, REST mapping
+- `$SKILL_ROOT/templates/seph-migrate-to-graphql/` — Templates for roadmap, client impact, deprecation, REST mapping
 
 ---
 
@@ -45,7 +45,7 @@ Assemble all migration planning documentation. Generate roadmap from template, m
    - Verify output directory `{service}-graphql-migration/` exists at working directory root
 
 2. **Migration Roadmap** (7.2):
-   - Copy template from `$SKILL_ROOT/templates/migrate-to-graphql/MIGRATION-ROADMAP.md`
+   - Copy template from `$SKILL_ROOT/templates/seph-migrate-to-graphql/MIGRATION-ROADMAP.md`
    - Replace all `{{PLACEHOLDERS}}` with analyzed values: `REPO_NAME`, `GENERATED_DATE`, `ENDPOINTS_COUNT`, `SCHEMA_TYPES`, `QUERIES`, `MUTATIONS`
    - Include 4-phase timeline, Gantt chart, risk register, rollback strategy
    - Verify zero remaining placeholders after replacement
@@ -58,12 +58,12 @@ Assemble all migration planning documentation. Generate roadmap from template, m
    - Document endpoints with no GraphQL equivalent and rationale
 
 4. **Client Impact Analysis**:
-   - Generate from template at `$SKILL_ROOT/templates/migrate-to-graphql/CLIENT-IMPACT-ANALYSIS.md`
+   - Generate from template at `$SKILL_ROOT/templates/seph-migrate-to-graphql/CLIENT-IMPACT-ANALYSIS.md`
    - Include client inventory, migration effort estimation, deprecation timeline per client
    - Document backward compatibility guarantees
 
 5. **Deprecation Plan**:
-   - Generate `DEPRECATION-PLAN.md` from template at `$SKILL_ROOT/templates/migrate-to-graphql/DEPRECATION-PLAN.md`
+   - Generate `DEPRECATION-PLAN.md` from template at `$SKILL_ROOT/templates/seph-migrate-to-graphql/DEPRECATION-PLAN.md`
    - Include phased timeline, backward compatibility strategy, communication plan
    - Define sunset dates, monitoring metrics, rollback triggers
 
@@ -93,7 +93,7 @@ Before completing:
 
 ## Ground Rules
 
-- Use templates from `$SKILL_ROOT/templates/migrate-to-graphql/` for consistency
+- Use templates from `$SKILL_ROOT/templates/seph-migrate-to-graphql/` for consistency
 - All mappings must trace to actual codebase analysis results — no invented endpoints
 - Output location must be `{service}-graphql-migration/` at project root, never `/tmp/` or `outputs/`
 - No client migration guides in output (removed in v3.0.0) — use client impact analysis instead
